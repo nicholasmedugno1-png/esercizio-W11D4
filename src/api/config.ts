@@ -1,0 +1,1 @@
+export const SPACEFLIGHT_API_BASE_URL = "https://api.spaceflightnewsapi.net/v4";
