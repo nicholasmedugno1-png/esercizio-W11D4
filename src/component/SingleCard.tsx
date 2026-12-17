@@ -1,13 +1,15 @@
 import { Button, Card, Col } from "react-bootstrap";
+import { useNavigate } from "react-router";
 import type { Article } from "../api/fetchArticles";
 
 interface SingleCardProps {
-    article: Article;
+  article: Article;
 }
 
-export function SingleCard({article}: SingleCardProps) {
-    return (
-        <Col>
+export function SingleCard({ article }: SingleCardProps) {
+ const navigate = useNavigate()
+  return (
+    <Col>
       <Card className="h-100">
         {article.image_url && (
           <Card.Img
@@ -23,18 +25,27 @@ export function SingleCard({article}: SingleCardProps) {
           <Card.Text className="text-muted small flex-grow-1">
             {article.summary}
           </Card.Text>
-          <Button
-            href={article.url}
-            target="_blank"
-            rel="noreferrer"
-            variant="outline-primary"
-            size="sm"
-            className="mt-2 align-self-start"
-          >
-            Leggi articolo
-          </Button>
+
+          <div className="d-flex gap-2 mt-auto pt-2">
+            <Button
+              href={article.url}
+              target="_blank"
+              rel="noreferrer"
+              variant="outline-primary"
+              size="sm"
+            >
+              Leggi articolo
+            </Button>
+            <Button
+              variant="primary"
+              size="sm"
+              onClick={() => navigate(`/article/${article.id}`)}
+            >
+              Dettagli
+            </Button>
+          </div>
         </Card.Body>
       </Card>
     </Col>
-    )
+  );
 }
